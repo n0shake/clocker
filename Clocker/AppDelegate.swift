@@ -47,7 +47,9 @@ open class AppDelegate: NSObject, NSApplicationDelegate {
         ReviewController.applicationDidLaunch(UserDefaults.standard)
 
         #if RELEASE
-            FirebaseApp.configure()
+            if UserDefaults.standard.bool(forKey: UserDefaultKeys.disableCrashReporting) == false {
+                FirebaseApp.configure()
+            }
             checkIfRunFromApplicationsFolder()
         #endif
     }
