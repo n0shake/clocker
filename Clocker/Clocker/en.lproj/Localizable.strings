@@ -134,6 +134,8 @@
 
 // About View Screen
 "Feedback is always welcome:" = "Feedback is always welcome:";
+"Send crash reports (applies after restart)" = "Send crash reports (applies after restart)";
+"Managed by your organization" = "Managed by your organization";
 
 // Calendars View
 "Upcoming Event View Options" = "Upcoming Event View Options";

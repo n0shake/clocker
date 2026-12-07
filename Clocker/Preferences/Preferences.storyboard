@@ -156,6 +156,17 @@
                                     <action selector="reportIssue:" target="oFk-9v-L8T" id="67e-gg-6XA"/>
                                 </connections>
                             </button>
+                            <button translatesAutoresizingMaskIntoConstraints="NO" id="cRp-Ck-Bx1">
+                                <rect key="frame" x="137" y="25" width="274" height="18"/>
+                                <buttonCell key="cell" type="check" title="Send crash reports (applies after restart)" bezelStyle="regularSquare" imagePosition="left" state="on" inset="2" id="cRp-Cl-Bx2">
+                                    <behavior key="behavior" changeContents="YES" doesNotDimImage="YES" lightByContents="YES"/>
+                                    <font key="font" size="13" name="Avenir-Book"/>
+                                </buttonCell>
+                                <accessibility identifier="CrashReportingCheckbox"/>
+                                <connections>
+                                    <action selector="toggleCrashReporting:" target="oFk-9v-L8T" id="cRp-Ac-Cn6"/>
+                                </connections>
+                            </button>
                         </subviews>
                         <constraints>
                             <constraint firstItem="Du3-oP-H7v" firstAttribute="top" secondItem="xk6-pW-V9J" secondAttribute="bottom" constant="15" id="07l-XF-xTr"/>
@@ -173,9 +184,12 @@
                             <constraint firstItem="xk6-pW-V9J" firstAttribute="top" secondItem="fug-6c-gIv" secondAttribute="bottom" constant="15" id="pjh-AA-cuM"/>
                             <constraint firstItem="Rf9-Ye-zX3" firstAttribute="leading" secondItem="HdR-qn-zua" secondAttribute="leading" constant="20" id="tcO-Wi-EVu"/>
                             <constraint firstItem="fvr-FW-FdJ" firstAttribute="top" secondItem="oGu-CT-SCA" secondAttribute="bottom" constant="15" id="wfn-fa-yNx"/>
+                            <constraint firstItem="cRp-Ck-Bx1" firstAttribute="top" secondItem="fvr-FW-FdJ" secondAttribute="bottom" constant="16" id="cRp-Tp-Cn3"/>
+                            <constraint firstItem="cRp-Ck-Bx1" firstAttribute="centerX" secondItem="HdR-qn-zua" secondAttribute="centerX" id="cRp-Cx-Cn4"/>
                         </constraints>
                     </view>
                     <connections>
+                        <outlet property="crashReportingCheckbox" destination="cRp-Ck-Bx1" id="cRp-Ou-Cn5"/>
                         <outlet property="feedbackLabel" destination="Du3-oP-H7v" id="6DX-pK-vkZ"/>
                         <outlet property="openSourceButton" destination="fug-6c-gIv" id="4CP-aq-FzW"/>
                         <outlet property="privateFeedback" destination="fvr-FW-FdJ" id="Zrp-vH-xhO"/>

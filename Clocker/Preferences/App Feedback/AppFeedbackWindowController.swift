@@ -3,6 +3,7 @@
 import Cocoa
 import CoreLoggerKit
 import CoreModelKit
+import FirebaseCore
 import FirebaseDatabase
 
 protocol AppFeedbackWindowControllerDelegate: AnyObject {
@@ -233,7 +234,15 @@ class AppFeedbackWindowController: NSWindowController {
         }
 
         #if RELEASE
-            firebaseDBReference = Database.database().reference()
+            // Opted-out users have no default FirebaseApp. A named app sends feedback without starting Crashlytics, which only attaches to the default app.
+            if FirebaseApp.app() == nil, FirebaseApp.app(name: "Feedback") == nil, let options = FirebaseOptions.defaultOptions() {
+                FirebaseApp.configure(name: "Feedback", options: options)
+            }
+            guard let firebaseApp = FirebaseApp.app() ?? FirebaseApp.app(name: "Feedback") else {
+                assertionFailure("Firebase could not be configured")
+                return
+            }
+            firebaseDBReference = Database.database(app: firebaseApp).reference()
             firebaseDBReference.child("Feedback").child(identifier).setValue(info)
         #endif
     }

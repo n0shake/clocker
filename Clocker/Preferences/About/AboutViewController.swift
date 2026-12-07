@@ -21,6 +21,7 @@ class AboutViewController: ParentViewController {
     @IBOutlet var supportClocker: PointingHandCursorButton!
     @IBOutlet var openSourceButton: PointingHandCursorButton!
     @IBOutlet var versionField: NSTextField!
+    @IBOutlet var crashReportingCheckbox: NSButton!
 
     private var themeDidChangeNotification: NSObjectProtocol?
     private var feedbackWindow: AppFeedbackWindowController?
@@ -151,6 +152,23 @@ class AboutViewController: ParentViewController {
         feedbackLabel.textColor = Themer.shared().mainTextColor()
         versionField.textColor = Themer.shared().mainTextColor()
         underlineTextForActionButton()
+        setupCrashReportingCheckbox()
+    }
+
+    private func setupCrashReportingCheckbox() {
+        let defaults = UserDefaults.standard
+        crashReportingCheckbox.attributedTitle = NSAttributedString(string: "Send crash reports (applies after restart)".localized(),
+                                                                    attributes: [.foregroundColor: Themer.shared().mainTextColor(),
+                                                                                 .font: crashReportingCheckbox.font ?? NSFont.systemFont(ofSize: 13)])
+        crashReportingCheckbox.state = defaults.bool(forKey: UserDefaultKeys.disableCrashReporting) ? .off : .on
+        // A value set by an MDM configuration profile can't be changed by the user.
+        let isManaged = defaults.objectIsForced(forKey: UserDefaultKeys.disableCrashReporting)
+        crashReportingCheckbox.isEnabled = isManaged == false
+        crashReportingCheckbox.toolTip = isManaged ? "Managed by your organization".localized() : nil
+    }
+
+    @IBAction func toggleCrashReporting(_ sender: NSButton) {
+        UserDefaults.standard.set(sender.state == .off, forKey: UserDefaultKeys.disableCrashReporting)
     }
 }
 

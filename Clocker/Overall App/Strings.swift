@@ -36,6 +36,8 @@ public enum UserDefaultKeys {
     static let defaultMenubarMode = "com.abhishek.shouldDefaultToCompactMode"
     static let installHomeIndicatorObject = "installHomeIndicatorObject"
     static let switchToCompactModeAlert = "com.abhishek.switchToCompactMode"
+    // Opt-out for Firebase/Crashlytics; also settable via `defaults write` or an MDM configuration profile.
+    static let disableCrashReporting = "com.abhishek.disableCrashReporting"
     static let appleInterfaceStyleKey = "AppleInterfaceStyle"
     // Sync Keys
     static let enableSyncKey = "com.abhishek.enableSync"
